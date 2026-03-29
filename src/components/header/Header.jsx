@@ -79,10 +79,15 @@ export default function Header() {
     setMobileMoreAnchorEl(event.currentTarget);
   };
 
-  const handleLogout = (event) => {
+  const handleLogout = async (event) => {
     handleMenuClose();
-    logOut();
-    window.location.href = "/login";
+    try {
+      await logOut();
+      window.location.href = "/login";
+    } catch (error) {
+      console.error("Logout error:", error);
+      window.location.href = "/login";
+    }
   };
 
   const menuId = "primary-search-account-menu";
